@@ -1,0 +1,609 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="Explore blogs, tips, reviews, and guides on CapstoneKart. Stay updated with trending topics, tech insights, and shopping tips." />
+  <meta name="keywords" content="blog, CapstoneKart, portfolio, tips, reviews, guides, responsive" />
+  <meta name="theme-color" content="#2874f0" />
+  <meta name="author" content="CapstoneKart" />
+  <title>Blog — EasyShop</title>
+  
+  <!-- Open Graph for SEO & Social Sharing -->
+  <meta property="og:title" content="CapstoneKart Blog — Tips, Reviews, and Guides" />
+  <meta property="og:description" content="Read the latest articles, reviews, and guides from CapstoneKart experts." />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1526378725159-7f2a5efec9d6" />
+  <meta property="og:type" content="website" />
+
+  <!-- Favicon -->
+  <link rel="icon" href="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f6d2.svg" />
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --accent: #2874f0;
+      --accent2: #4fc3f7;
+      --bg: #f7fafc;
+      --card: #fff;
+      --muted: #6b7280;
+      --tag-bg: #ffe500;
+      --tag-color: #000;
+      --radius: 12px;
+      --text: #0b1724;
+      --card-shadow: rgba(0,0,0,.06);
+    }
+    [data-theme="dark"] {
+      --bg: #071127;
+      --card: #081022;
+      --accent: #7c4dff;
+      --accent2: #4fc3f7;
+      --muted: #9ca3af;
+      --tag-bg: #ff4081;
+      --tag-color: #fff;
+      --text: #f7fafc;
+      --card-shadow: rgba(0,0,0,.18);
+      color-scheme: dark;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      transition: background .3s, color .3s;
+      font-family: Inter, sans-serif;
+      background-color: #2874f0;
+    }
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    header {
+      background: linear-gradient(90deg, var(--accent), #4fc3f7);
+      color: #fff;
+      padding: 14px 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, .08);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .header-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 1.25rem;
+    }
+    .header-logo img {
+      height: 36px;
+    }
+    nav a {
+      color: inherit;
+      margin: 0 10px;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    nav a:hover {
+      text-decoration: underline;
+    }
+    .focus-visible:focus {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+    .dark-toggle {
+      background: #fff;
+      color: var(--accent);
+      border: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-left: 16px;
+      transition: background .2s, color .2s;
+    }
+    .dark-toggle.active {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(120deg, var(--accent), #ff4081, #4fc3f7);
+      background-size: 200% 200%;
+      animation: heroGradient 6s ease-in-out infinite;
+      color: #fff;
+      padding: 48px 0;
+      text-align: center;
+      border-radius: var(--radius);
+      margin-top: 20px;
+      position: relative;
+      border: 3px solid;
+      border-image: linear-gradient(90deg, var(--accent), var(--accent2), #ff4081) 1;
+    }
+    @keyframes heroGradient {
+      0%,100% {background-position: 0% 50%;}
+      50% {background-position: 100% 50%;}
+    }
+    .hero-title {
+      font-size: 2.2rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+    .hero-desc {
+      font-size: 1.05rem;
+      opacity: 0.9;
+    }
+    .scroll-indicator {
+      position: absolute;
+      left: 50%;
+      bottom: 18px;
+      transform: translateX(-50%);
+      font-size: 1.5rem;
+      opacity: .7;
+      animation: pulse 1.2s infinite;
+    }
+    @keyframes pulse {
+      0%,100% { opacity: 0.7; }
+      50% { opacity: 1; }
+    }
+
+    /* Skip Link */
+    .skip-link {
+      position: absolute;
+      left: -999px;
+      top: 8px;
+      background: var(--accent);
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 8px;
+      z-index: 2000;
+      font-weight: 700;
+      transition: left .2s;
+    }
+    .skip-link:focus {
+      left: 16px;
+    }
+
+    /* Search + Filter */
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 24px 0;
+      align-items: center;
+    }
+    .controls input, .controls select {
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid #e5e7eb;
+      font-size: 1rem;
+    }
+
+    /* Featured Post */
+    .featured-post {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      background: var(--card);
+      padding: 16px;
+      border-radius: var(--radius);
+      box-shadow: 0 6px 30px rgba(2, 6, 23, .08);
+      margin-bottom: 24px;
+      opacity: 0;
+      animation: fadeInUp .7s forwards;
+      animation-delay: .1s;
+    }
+    .featured-post .featured-badge {
+      display: inline-block;
+      background: var(--accent2, #4fc3f7);
+      color: #fff;
+      font-size: .85rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 8px;
+      margin-bottom: 8px;
+      letter-spacing: 1px;
+      box-shadow: 0 2px 8px rgba(76,195,247,.15);
+    }
+    .featured-post .editors-pick {
+      background: #ff4081;
+      color: #fff;
+      font-size: .8rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 8px;
+      margin-left: 8px;
+      vertical-align: middle;
+      display: inline-block;
+      box-shadow: 0 2px 8px rgba(255,64,129,.15);
+      animation: badgePulse 1.2s infinite;
+    }
+    @keyframes badgePulse {
+      0%,100% { opacity: 1; }
+      50% { opacity: 0.6; }
+    }
+    .featured-post img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      border-radius: var(--radius);
+    }
+    .featured-title {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-top: 8px;
+    }
+
+    /* Posts Grid */
+    .posts {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+    }
+    .post {
+      background: var(--card);
+      padding: 14px;
+      border-radius: var(--radius);
+      box-shadow: 0 6px 24px rgba(0, 0, 0, .05);
+      transition: transform .2s ease, box-shadow .2s ease;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeInUp .7s forwards;
+    }
+    .post:nth-child(1) { animation-delay: .2s; }
+    .post:nth-child(2) { animation-delay: .4s; }
+    .post:nth-child(3) { animation-delay: .6s; }
+    .post:nth-child(4) { animation-delay: .8s; }
+    @keyframes fadeInUp {
+      to { opacity: 1; transform: translateY(0);}
+    }
+    .post img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: var(--radius);
+    }
+    .post-title {
+      font-weight: 700;
+      font-size: 1.1rem;
+      margin: 10px 0;
+    }
+    .post-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .post-tag {
+      background: var(--tag-bg);
+      color: var(--tag-color);
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: .85rem;
+      cursor: pointer;
+    }
+    .post-content {
+      color: var(--text);
+      font-size: .95rem;
+      margin-top: 6px;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--card);
+      color: var(--muted);
+      text-align: center;
+      padding: 20px 0;
+      margin-top: 30px;
+    }
+
+    /* Back to Top */
+    #backToTop {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 50%;
+      width: 44px;
+      height: 44px;
+      cursor: pointer;
+      display: none;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, .12);
+      transition: opacity .3s;
+      opacity: 0;
+    }
+    #backToTop.show {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 1;
+    }
+    /* Floating Help Button */
+    #helpBtn {
+      position: fixed;
+      left: 20px;
+      bottom: 20px;
+      background: var(--accent2);
+      color: #fff;
+      border: none;
+      border-radius: 50px;
+      padding: 12px 22px;
+      font-weight: 700;
+      font-size: 1rem;
+      box-shadow: 0 6px 24px rgba(0,0,0,.12);
+      cursor: pointer;
+      z-index: 2001;
+      transition: background .2s;
+    }
+    #helpBtn:hover {
+      background: var(--accent);
+    }
+    /* Help Modal */
+    #helpModal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.45);
+      backdrop-filter: blur(2px);
+      align-items: center;
+      justify-content: center;
+      z-index: 3000;
+      transition: opacity .3s;
+    }
+    #helpModal.show {
+      display: flex;
+      opacity: 1;
+    }
+    .help-content {
+      background: var(--card);
+      color: var(--text);
+      padding: 28px 22px;
+      border-radius: 16px;
+      max-width: 340px;
+      width: 90%;
+      box-shadow: 0 8px 28px rgba(0,0,0,.12);
+      text-align: center;
+      animation: fadeInUp .4s;
+    }
+    .help-content h2 {
+      margin-bottom: 10px;
+      color: var(--accent);
+      font-size: 1.2rem;
+    }
+    .help-close {
+      margin-top: 18px;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 8px 18px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 700;
+      transition: background .2s;
+    }
+    .help-close:hover {
+      background: var(--accent2);
+    }
+    .spinner {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 120px;
+    }
+    .spinner div {
+      width: 32px;
+      height: 32px;
+      border: 4px solid var(--accent);
+      border-top: 4px solid #fff;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg);}
+    }
+  </style>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+  <header>
+    <div class="container header-inner">
+      <div class="header-logo" onclick="location.href='index.html'" tabindex="0" aria-label="Go to home">
+        <img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f6d2.svg" alt="Logo">
+        EasyShop Blog
+      </div>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="blog.html" style="text-decoration: underline;" aria-current="page">Blog</a>
+      </nav>
+      <button class="dark-toggle" id="darkToggle" aria-label="Toggle dark mode">🌙</button>
+    </div>
+  </header>
+
+  <section class="hero" style="position:relative;">
+    <div class="container">
+      <h1 class="hero-title">Explore Our Latest Blogs</h1>
+      <p class="hero-desc">Tips, reviews, and trending insights from CapstoneKart experts</p>
+      <div class="scroll-indicator" aria-hidden="true" style="position:absolute;left:50%;bottom:18px;transform:translateX(-50%);font-size:1.5rem;opacity:.7;animation:bounce 1.2s infinite;">↓</div>
+    </div>
+  </section>
+
+  <main class="container" id="main">
+    <div class="controls">
+      <input type="search" id="blog-search" placeholder="Search blogs, authors, tags..." />
+      <select id="blog-category">
+        <option value="">All Categories</option>
+        <option>Tech</option>
+        <option>Fashion</option>
+        <option>Home</option>
+        <option>Sports</option>
+        <option>Books</option>
+        <option>Tips</option>
+      </select>
+    </div>
+    <div class="spinner" id="spinner" style="display:none;"><div></div></div>
+    <div id="featured-post" class="featured-post"></div>
+    <section class="posts" id="post-list"></section>
+  </main>
+
+  <footer>© EasyShop, <span id="year"></span></footer>
+  <button id="backToTop" aria-label="Back to top" tabindex="0">↑</button>
+  <button id="helpBtn" aria-label="Help & Contact">Help</button>
+  <div id="helpModal" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+    <div class="help-content">
+      <h2 id="helpTitle">Need Help?</h2>
+      <p>For any queries, feedback, or support, email us at <a href="mailto:contact@capstonekart.com" style="color:var(--accent);font-weight:600;">contact@capstonekart.com</a>.<br>
+      You can also reach us via our social media channels.</p>
+      <button class="help-close" id="helpClose">Close</button>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Blog posts data
+    const posts = [
+      {id:1,title:"Welcome to Capstone Shop",author:"Admin",category:"Tech",tags:["Demo","E-commerce"],date:"2024-06-01",content:"Discover our new e-commerce demo site. Shop products and read our blog!",image:"https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=800&q=80"},
+      {id:2,title:"How to Choose Headphones",author:"Jane Doe",category:"Tech",tags:["Guide","Audio"],date:"2024-05-28",content:"Looking for the best headphones? Here are some tips to help you choose the right pair for your needs.",image:"https://imgs.search.brave.com/EbADWBOKPEEh-H0siUffAK89z1o529xYREbh4IGPlMM/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly93d3cu/ZnVua3ktanVuay5j/b20vZnIvd3AtY29u/dGVudC91cGxvYWRz/L3NpdGVzLzQvMjAy/MS8wNC9IZWFkcGhv/bmVzLWV4YW1wbGVz/LmpwZw"},
+      {id:3,title:"Tech Trends 2024",author:"John Smith",category:"Tech",tags:["Trends","AI"],date:"2024-05-25",content:"Stay ahead with the latest technology trends in 2024...",image:"https://imgs.search.brave.com/ApHII3okHiNMAwEwBkwO4AMGFsszQNdKmjFmbGsXo70/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9pbm5v/dmF0aW9uYXR3b3Jr/LmllZWUub3JnL3dw/LWNvbnRlbnQvdXBs/b2Fkcy8yMDI0LzAx/L2JpZ3N0b2NrLUJ1/c2luZXNzbWFuLU5l/dy1ZZWFyLUJ1c2lu/ZXNzLTQ3Njc2NDM5/MV8xMDI0WDY4NC5w/bmc"},
+      {id:4,title:"Home Essentials for Students",author:"Emily",category:"Home",tags:["Tips","Home"],date:"2024-05-18",content:"Moving to a new place? Here are the must-have home essentials for students.",image:"https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=800&q=80"}
+    ];
+
+    const spinner = document.getElementById('spinner');
+
+    function renderFeatured(post){
+      const featured = document.getElementById('featured-post');
+      featured.innerHTML = `
+        <span class="featured-badge">Featured</span>
+        <span class="editors-pick">Editor's Pick</span>
+        <img src="${post.image}" alt="${post.title}" loading="lazy">
+        <div class="featured-title">${post.title}</div>
+        <p style="color: var(--muted);">By ${post.author} • ${post.date} • ${post.category}</p>
+        <p>${post.content}</p>
+        <div class="post-tags">${post.tags.map(t=>`<span class="post-tag focus-visible" onclick="filterByTag('${t}')">${t}</span>`).join('')}</div>
+        <div style="margin-top:10px;"><a href="post.html?id=${post.id}" style="color: var(--accent); font-weight: 700;">Read More →</a></div>
+      `;
+    }
+
+    function renderList(list){
+      spinner.style.display = 'flex';
+      setTimeout(() => {
+        spinner.style.display = 'none';
+        const container = document.getElementById('post-list');
+        container.innerHTML = '';
+        list.forEach(p => {
+          const el = document.createElement('article');
+          el.className = 'post';
+          el.innerHTML = `
+            <img src="${p.image}" alt="${p.title}" loading="lazy">
+            <div class="post-title">${p.title}</div>
+            <p style="color: var(--muted); font-size: 0.9rem;">By ${p.author} • ${p.date} • ${p.category}</p>
+            <p class="post-content">${p.content.substring(0,120)}...</p>
+            <div class="post-tags">${p.tags.map(t=>`<span class="post-tag focus-visible" onclick="filterByTag('${t}')">${t}</span>`).join('')}</div>
+            <div style="margin-top:8px; text-align:right;">
+              <a href="post.html?id=${p.id}" style="color: var(--accent); font-weight:600;">Read More</a>
+            </div>
+          `;
+          container.appendChild(el);
+        });
+      }, 400);
+    }
+
+    function filterByTag(tag){
+      const filtered = posts.filter(p=>p.tags.includes(tag));
+      if(filtered.length){
+        renderFeatured(filtered[0]);
+        renderList(filtered.slice(1));
+      } else {
+        document.getElementById('featured-post').innerHTML = `<p>No posts found for tag "${tag}".</p>`;
+        document.getElementById('post-list').innerHTML = '';
+      }
+    }
+
+    function filter(){
+      const q = document.getElementById('blog-search').value.trim().toLowerCase();
+      const cat = document.getElementById('blog-category').value;
+      const filtered = posts.filter(p=>{
+        const inCat = !cat || p.category===cat;
+        const inQ = !q || p.title.toLowerCase().includes(q) || p.content.toLowerCase().includes(q) || p.tags.join(' ').toLowerCase().includes(q) || p.author.toLowerCase().includes(q);
+        return inCat && inQ;
+      });
+      if(!filtered.length){
+        document.getElementById('featured-post').innerHTML = '<p>No matching posts found.</p>';
+        document.getElementById('post-list').innerHTML = '';
+        return;
+      }
+      renderFeatured(filtered[0]);
+      renderList(filtered.slice(1));
+    }
+
+    document.getElementById('blog-search').addEventListener('input', filter);
+    document.getElementById('blog-category').addEventListener('change', filter);
+
+    // Initial render
+    renderFeatured(posts[0]);
+    renderList(posts.slice(1));
+
+    // Back to top
+    const back = document.getElementById('backToTop');
+    window.addEventListener('scroll', ()=>{ 
+      if(window.scrollY>200) back.classList.add('show'); 
+      else back.classList.remove('show');
+    });
+    back.addEventListener('click', ()=>window.scrollTo({top:0,behavior:'smooth'}));
+
+    // Help modal logic
+    const helpBtn = document.getElementById('helpBtn');
+    const helpModal = document.getElementById('helpModal');
+    const helpClose = document.getElementById('helpClose');
+    helpBtn.addEventListener('click', () => {
+      helpModal.classList.add('show');
+      helpClose.focus();
+    });
+    helpClose.addEventListener('click', () => {
+      helpModal.classList.remove('show');
+      helpBtn.focus();
+    });
+    helpModal.addEventListener('click', e => {
+      if (e.target === helpModal) helpModal.classList.remove('show');
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && helpModal.classList.contains('show')) {
+        helpModal.classList.remove('show');
+        helpBtn.focus();
+      }
+    });
+
+    // Dark mode toggle with persistence
+    const darkToggle = document.getElementById('darkToggle');
+    function setTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      darkToggle.classList.toggle('active', theme === 'dark');
+      darkToggle.textContent = theme === 'dark' ? '☀️' : '🌙';
+      localStorage.setItem('theme', theme);
+    }
+    darkToggle.addEventListener('click', () => {
+      const current = document.documentElement.getAttribute('data-theme');
+      setTheme(current === 'dark' ? 'light' : 'dark');
+    });
+    // On page load, set theme from localStorage
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme) setTheme(savedTheme);
+    else setTheme('light');
+  </script>
+</body>
+</html>

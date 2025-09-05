@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="Shop the best products on CapstoneKart — mobiles, electronics, fashion, books, and more. Fast, responsive, and modern shopping experience." />
+  <meta name="theme-color" content="#2874f0" />
+  <meta name="author" content="CapstoneKart" />
+  <meta name="keywords" content="shop, CapstoneKart, portfolio, products, mobiles, electronics, fashion, responsive" />
+  <title>Shop — EasyShop</title>
+
+  <!-- Open Graph for SEO & Social Sharing -->
+  <meta property="og:title" content="CapstoneKart — Shop Online" />
+  <meta property="og:description" content="Explore mobiles, electronics, fashion, sports, books, and more on CapstoneKart's modern online shop." />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1517336714731-489689fd1ca8" />
+  <meta property="og:type" content="website" />
+
+  <!-- Favicon -->
+  <link rel="icon" href="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f6d2.svg" />
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --accent: #2874f0;
+      --accent2: #4fc3f7;
+      --bg: #f7fafc;
+      --card: #fff;
+      --muted: #6b7280;
+      --radius: 12px;
+      --contrast: #ffe500;
+      --text: #0b1724;
+      --card-shadow: rgba(0,0,0,.06);
+    }
+    [data-theme="dark"] {
+      --bg: #071127;
+      --card: #081022;
+      --accent: #7c4dff;
+      --accent2: #4fc3f7;
+      --muted: #9ca3af;
+      --contrast: #ffe500;
+      --text: #f7fafc;
+      --card-shadow: rgba(0,0,0,.18);
+      color-scheme: dark;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      transition: background .3s, color .3s;
+      font-family: Inter, sans-serif;
+      background-color: #2874f0;
+    }
+    .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+
+    /* Header */
+    header {
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      color: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 6px 20px rgba(0,0,0,.1);
+    }
+    .header-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      font-size: 1.3rem;
+      font-weight: 700;
+    }
+    .logo img { height: 36px; }
+    nav { display: flex; gap: 16px; }
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      padding: 10px;
+      border-radius: 6px;
+    }
+    nav a:hover, nav a.active { background: rgba(255,255,255,.15); }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(120deg, var(--accent), #ff4081);
+      color: #fff;
+      padding: 50px 20px;
+      text-align: center;
+      border-radius: var(--radius);
+      margin-top: 20px;
+      position: relative;
+    }
+    .hero h1 {
+      font-size: 2.2rem;
+      font-weight: 800;
+    }
+    .hero p {
+      margin-top: 8px;
+      opacity: 0.9;
+      font-size: 1.05rem;
+    }
+    .scroll-indicator {
+      position: absolute;
+      left: 50%;
+      bottom: 18px;
+      transform: translateX(-50%);
+      font-size: 1.5rem;
+      opacity: .7;
+      animation: bounce 1.2s infinite;
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    /* Filters */
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 20px 0;
+      align-items: center;
+    }
+    .filters select, .filters input {
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid #e5e7eb;
+      font-size: 1rem;
+    }
+
+    /* Product Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+      margin-top: 20px;
+    }
+    .card {
+      background: var(--card);
+      color: var(--text);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: 0 6px 24px var(--card-shadow);
+      transition: 0.2s;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 28px rgba(0,0,0,.12);
+    }
+    .card img {
+      width: 100%;
+      height: 180px;
+      object-fit: contain;
+      border-radius: var(--radius);
+    }
+    .card h3 {
+      font-size: 1.05rem;
+      margin: 8px 0;
+    }
+    .price {
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .buttons {
+      margin-top: 10px;
+      display: flex;
+      gap: 8px;
+    }
+    .buttons button {
+      flex: 1;
+      padding: 8px;
+      border-radius: 8px;
+      border: none;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .add-cart, .buy-now, .quick-view {
+      color: #fff;
+    }
+    .add-cart { background: var(--accent);}
+    .buy-now { background: var(--accent2);}
+    .quick-view { background: #7c4dff;}
+    [data-theme="dark"] .add-cart { background: var(--accent);}
+    [data-theme="dark"] .buy-now { background: var(--accent2);}
+    [data-theme="dark"] .quick-view { background: #7c4dff;}
+    .featured-badge {
+      display: inline-block;
+      background: var(--accent2);
+      color: #fff;
+      font-size: .85rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 8px;
+      margin-bottom: 8px;
+      letter-spacing: 1px;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--card);
+      color: var(--muted);
+      text-align: center;
+      padding: 20px 0;
+      margin-top: 30px;
+    }
+
+    /* Back to Top */
+    #backToTop {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 50%;
+      width: 44px;
+      height: 44px;
+      cursor: pointer;
+      display: none;
+      box-shadow: 0 6px 24px rgba(0,0,0,.12);
+    }
+    #backToTop.show {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Quick View Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.5);
+      backdrop-filter: blur(3px);
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+      transition: opacity .3s;
+      opacity: 0;
+    }
+    .modal.show {
+      display: flex;
+      opacity: 1;
+    }
+    .modal-content {
+      background: var(--card);
+      padding: 20px;
+      border-radius: var(--radius);
+      max-width: 500px;
+      width: 90%;
+      box-shadow: 0 8px 28px rgba(0,0,0,.12);
+    }
+    .modal-content img {
+      width: 100%;
+      border-radius: var(--radius);
+    }
+    .close-btn {
+      margin-top: 14px;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .spinner {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 120px;
+    }
+    .spinner div {
+      width: 32px;
+      height: 32px;
+      border: 4px solid var(--accent2);
+      border-top: 4px solid #fff;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg);}
+    }
+    .focus-visible:focus {
+      outline: 2px solid var(--accent2);
+      outline-offset: 2px;
+    }
+    .dark-toggle {
+      background: #fff;
+      color: var(--accent);
+      border: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-left: 16px;
+      transition: background .2s, color .2s;
+    }
+    .dark-toggle.active {
+      background: var(--accent2);
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-inner">
+      <div class="logo" onclick="location.href='index.html'" tabindex="0" aria-label="Go to home">
+        <img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f6d2.svg" alt="Logo">
+        EasyShop
+      </div>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="shop.html" class="active" aria-current="page">Shop</a>
+        <a href="blog.html">Blog</a>
+      </nav>
+      <button class="dark-toggle" id="darkToggle" aria-label="Toggle dark mode">🌙</button>
+    </div>
+  </header>
+
+  <section class="hero" style="position:relative;">
+    <h1>Shop the Latest Products</h1>
+    <p>Find the best deals on mobiles, electronics, fashion, books, and more.</p>
+    <div class="scroll-indicator" aria-hidden="true" style="position:absolute;left:50%;bottom:18px;transform:translateX(-50%);font-size:1.5rem;opacity:.7;animation:bounce 1.2s infinite;">↓</div>
+  </section>
+
+  <main class="container">
+    <div class="filters">
+      <input type="search" id="search" placeholder="Search products...">
+      <select id="category">
+        <option value="">All Categories</option>
+        <option>Mobiles</option>
+        <option>Electronics</option>
+        <option>Fashion</option>
+        <option>Sports</option>
+        <option>Books</option>
+      </select>
+    </div>
+    <div class="spinner" id="spinner" style="display:none;"><div></div></div>
+    <section class="grid" id="product-list"></section>
+  </main>
+
+  <footer>
+    © EasyShop, <span id="year"></span>
+  </footer>
+
+  <button id="backToTop" aria-label="Back to top" tabindex="0">↑</button>
+
+  <!-- Quick View Modal -->
+  <div class="modal" id="quickModal" aria-modal="true" role="dialog">
+    <div class="modal-content" id="quickContent"></div>
+  </div>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const products = [
+      {name:"Apple iPhone 15 Pro",category:"Mobiles",image:"https://imgs.search.brave.com/jG3s3XexKVDYs18o5wrezmOq7IhU2Kti4ZfTTcxazkc/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly93d3cu/YXBwbGUuY29tL25l/d3Nyb29tL2ltYWdl/cy8yMDIzLzA5L2Fw/cGxlLXVudmVpbHMt/aXBob25lLTE1LXBy/by1hbmQtaXBob25l/LTE1LXByby1tYXgv/YXJ0aWNsZS9BcHBs/ZS1pUGhvbmUtMTUt/UHJvLWxpbmV1cC1o/ZXJvLTIzMDkxMl9G/dWxsLUJsZWVkLUlt/YWdlLmpwZy5sYXJn/ZS5qcGc",description:"Apple iPhone 15 Pro (Natural Titanium, 256 GB)",price:134900},
+      {name:"Samsung Galaxy S24 Ultra",category:"Mobiles",image:"https://imgs.search.brave.com/dthEDMKQIiuSNrmBycNQJU-oSdn-03FRWbqIx6EchZU/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9zd2lm/dHJvbmljcy5jYS9j/ZG4vc2hvcC9maWxl/cy80MVcyemZpWDBD/TC5qcGc_dj0xNzU1/ODk4NzExJndpZHRo/PTE0NDU",description:"Samsung Galaxy S24 Ultra 5G (Titanium Gray, 256 GB)",price:129999},
+      {name:"boAt Airdopes 141",category:"Electronics",image:"https://imgs.search.brave.com/301aal6WPvw3gqyzL3aU6SlyAFJ1yaamd2OvjTX4sjo/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly93d3cu/Ym9hdC1saWZlc3R5/bGUuY29tL2Nkbi9z/aG9wL2ZpbGVzL0Fy/dGJvYXJkNF9mZWIw/YWIzOS03ZmY4LTQw/YTQtOWVmMC03NzY5/Y2IyYzUwNDFfMTgw/MHgucG5nP3Y9MTcz/MzE0MTM5OA",description:"boAt Airdopes 141 Bluetooth Headset",price:999},
+      {name:"Sony WH-CH520",category:"Electronics",image:"https://imgs.search.brave.com/6gyw3BElRcL9uR7pcNr3IOhvnutsvR8QSyq91tIx_9k/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9pbWFn/ZXMtbmEuc3NsLWlt/YWdlcy1hbWF6b24u/Y29tL2ltYWdlcy9J/LzYxMzA0TG02WVVM/LmpwZw",description:"Sony WH-CH520 Bluetooth Headset",price:3999},
+      {name:"Nike Revolution 6",category:"Fashion",image:"https://imgs.search.brave.com/XeP9XV5FodRzLxGwhYKiWs4e6l4zZgtD0t6hb7bsBo8/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9tLm1l/ZGlhLWFtYXpvbi5j/b20vaW1hZ2VzL0kv/ODFCa1VyU2U1MUwu/anBn",description:"Nike Revolution 6 Running Shoes For Men",price:3999},
+      {name:"Atomic Habits",category:"Books",image:"https://imgs.search.brave.com/NWAB-8sQSjZ8vPXWCpI9GKphxA20UJeOQXO72MAF6E0/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9iYXJv/bmZpZy5jb20vY2Ru/L3Nob3AvcHJvZHVj/dHMvYXRvbWljLWhh/Yml0c19idXktdmFy/aWFudF8wMS5qcGc_/Y3JvcD1jZW50ZXIm/aGVpZ2h0PTEwODAm/dj0xNjA5MTk3NjUw/JndpZHRoPTEwODA",description:"Atomic Habits by James Clear",price:449},
+      // --- Added products from prompt ---
+      {name:"Smartphone X",category:"Electronics",image:"Smartphone.webp",description:"Latest Smartphone X with advanced features.",price:499},
+      {name:"Wireless Earbuds",category:"Electronics",image:"earbuds.webp",description:"High quality wireless earbuds for music lovers.",price:99},
+      {name:"Casual Sneakers",category:"Fashion",image:"sneakers.webp",description:"Trendy casual sneakers for everyday wear.",price:59},
+      {name:"Smart Watch",category:"Electronics",image:"smart.webp",description:"Smart Watch with health tracking.",price:149},
+      {name:"Leather Wallet",category:"Accessories",image:"wallet.webp",description:"Premium leather wallet for men.",price:25},
+      {name:"Gaming Headset",category:"Electronics",image:"head.webp",description:"Immersive gaming headset with surround sound.",price:79},
+      {name:"Denim Jacket",category:"Fashion",image:"jacket.webp",description:"Classic denim jacket for all seasons.",price:89},
+      {name:"Sunglasses",category:"Accessories",image:"glass.webp",description:"Stylish sunglasses for sunny days.",price:35}
+    ];
+
+    const container = document.getElementById('product-list');
+    const modal = document.getElementById('quickModal');
+    const quickContent = document.getElementById('quickContent');
+    const spinner = document.getElementById('spinner');
+
+    function renderProducts(list){
+      spinner.style.display = 'flex';
+      setTimeout(() => {
+        spinner.style.display = 'none';
+        container.innerHTML = '';
+        list.forEach((p,i) => {
+          const card = document.createElement('div');
+          card.className = 'card';
+          card.innerHTML = `
+            ${i===0 ? '<span class="featured-badge">Featured</span>' : ''}
+            <img src="${p.image}" alt="${p.name}" loading="lazy">
+            <h3>${p.name}</h3>
+            <div class="price">₹${p.price.toLocaleString()}</div>
+            <p style="color: var(--muted); font-size: 0.9rem;">${p.category}</p>
+            <p style="margin: 8px 0;">${p.description}</p>
+            <div class="buttons">
+              <button class="add-cart focus-visible" onclick="addToCart('${p.name}')">Add to Cart</button>
+              <button class="buy-now focus-visible" onclick="buyNow('${p.name}')">Buy Now</button>
+              <button class="quick-view focus-visible" onclick="quickView(${i})">Quick View</button>
+            </div>
+          `;
+          container.appendChild(card);
+        });
+      }, 400);
+    }
+
+    function addToCart(name){
+      alert(`"${name}" added to cart!`);
+    }
+
+    function buyNow(name){
+      alert(`Demo: Buying "${name}"`);
+    }
+
+    function quickView(idx){
+      const p = products[idx];
+      quickContent.innerHTML = `
+        <img src="${p.image}" alt="${p.name}">
+        <h2>${p.name}</h2>
+        <p>${p.description}</p>
+        <h3 style="color: var(--accent);">₹${p.price.toLocaleString()}</h3>
+        <button class="close-btn focus-visible" onclick="modal.classList.remove('show')">Close</button>
+      `;
+      modal.classList.add('show');
+    }
+
+    modal.addEventListener('click', e => { if(e.target === modal) modal.classList.remove('show'); });
+
+    // Filters
+    document.getElementById('search').addEventListener('input', filter);
+    document.getElementById('category').addEventListener('change', filter);
+
+    // Read category from query string and set filter
+    function getQueryParam(name) {
+      const url = new URL(window.location.href);
+      return url.searchParams.get(name);
+    }
+    function setCategoryFromQuery() {
+      const cat = getQueryParam('cat');
+      if (cat) {
+        const select = document.getElementById('category');
+        select.value = cat;
+      }
+    }
+    function filter(){
+      const q = document.getElementById('search').value.toLowerCase();
+      const cat = document.getElementById('category').value;
+      const filtered = products.filter(p =>
+        (!cat || p.category === cat) &&
+        (p.name.toLowerCase().includes(q) || p.description.toLowerCase().includes(q))
+      );
+      renderProducts(filtered);
+    }
+
+    // Back to top
+    const back = document.getElementById('backToTop');
+    window.addEventListener('scroll', ()=>{ 
+      if(window.scrollY>200) back.classList.add('show');
+      else back.classList.remove('show');
+    });
+    back.addEventListener('click', ()=>window.scrollTo({top:0,behavior:'smooth'}));
+
+    // Dark mode toggle with persistence
+    const darkToggle = document.getElementById('darkToggle');
+    function setTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      darkToggle.classList.toggle('active', theme === 'dark');
+      darkToggle.textContent = theme === 'dark' ? '☀️' : '🌙';
+      localStorage.setItem('theme', theme);
+    }
+    darkToggle.addEventListener('click', () => {
+      const current = document.documentElement.getAttribute('data-theme');
+      setTheme(current === 'dark' ? 'light' : 'dark');
+    });
+    // On page load, set theme from localStorage
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme) setTheme(savedTheme);
+    else setTheme('light');
+
+    // Initial render
+    setCategoryFromQuery();
+    filter();
+  </script>
+</body>
+</html>
+</html>

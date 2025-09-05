@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="CapstoneKart — A modern e-commerce and blog demo website with a clean, responsive, and accessible UI." />
+  <meta name="theme-color" content="#2874f0" />
+  <meta name="author" content="CapstoneKart" />
+  <title>EasyShop — Home</title>
+
+  <!-- Open Graph for SEO & Social Sharing -->
+  <meta property="og:title" content="CapstoneKart — Shop, Read, and Explore" />
+  <meta property="og:description" content="A polished demo e-commerce + blog template with a modern design, responsive layout, and fast performance." />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1517336714731-489689fd1ca8" />
+  <meta property="og:type" content="website" />
+
+  <!-- Favicon -->
+  <link rel="icon" href="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f6d2.svg" />
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --accent: #2874f0;
+      --accent2: #4fc3f7;
+      --bg: #f7fafc;
+      --card: #fff;
+      --muted: #6b7280;
+      --radius: 12px;
+      --contrast: #ffe500;
+      --text: #0b1724;
+      --link: #2874f0;
+      --card-shadow: rgba(0,0,0,.06);
+    }
+    [data-theme="dark"] {
+      --bg: #071127;
+      --card: #081022;
+      --accent: #7c4dff;
+      --accent2: #4fc3f7;
+      --muted: #9ca3af;
+      --contrast: #ffe500;
+      --text: #f7fafc;
+      --link: #7c4dff;
+      --card-shadow: rgba(0,0,0,.18);
+      color-scheme: dark;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      transition: background .3s, color .3s;
+      background-color: #2874f0;
+    }
+    .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+
+    /* Header */
+    header {
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      color: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 6px 20px rgba(0,0,0,.1);
+      transition: box-shadow .3s;
+    }
+    header:hover {
+      box-shadow: 0 12px 32px rgba(40,116,240,.18);
+    }
+    .header-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      font-size: 1.3rem;
+      font-weight: 700;
+    }
+    .logo img {
+      height: 36px;
+      transition: transform .3s;
+    }
+    .logo:hover img {
+      transform: rotate(-10deg) scale(1.1);
+    }
+    nav { display: flex; gap: 16px; }
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      padding: 10px;
+      border-radius: 6px;
+    }
+    nav a:hover, nav a.active { background: rgba(255,255,255,.15); }
+    [data-theme="dark"] nav a {
+      color: #fff;
+    }
+
+    /* Hero Section */
+    .hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      background: linear-gradient(120deg, var(--accent), #ff4081, #4fc3f7);
+      background-size: 200% 200%;
+      animation: heroGradient 6s ease-in-out infinite;
+      padding: 60px 20px;
+      border-radius: var(--radius);
+      margin-top: 20px;
+      color: #fff;
+      position: relative;
+      border: 3px solid;
+      border-image: linear-gradient(90deg, var(--accent), var(--accent2), #ff4081) 1;
+    }
+    @keyframes heroGradient {
+      0%,100% {background-position: 0% 50%;}
+      50% {background-position: 100% 50%;}
+    }
+    .hero h1 {
+      font-size: 2.5rem;
+      font-weight: 800;
+    }
+    .hero p {
+      font-size: 1.1rem;
+      margin-top: 10px;
+      opacity: 0.9;
+    }
+    .hero-buttons {
+      margin-top: 20px;
+      display: flex;
+      gap: 12px;
+    }
+    .hero-buttons a {
+      padding: 12px 24px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 700;
+      transition: 0.3s;
+    }
+    .hero-buttons .shop {
+      background: var(--contrast);
+      color: #000;
+    }
+    .hero-buttons .blog {
+      background: #fff;
+      color: var(--accent);
+    }
+    [data-theme="dark"] .hero-buttons .blog {
+      background: var(--card);
+      color: var(--accent);
+    }
+    .hero-buttons a:hover { transform: scale(1.05); }
+    .scroll-indicator {
+      position: absolute;
+      left: 50%;
+      bottom: 18px;
+      transform: translateX(-50%);
+      font-size: 1.5rem;
+      opacity: 0.7;
+      animation: pulse 1.2s infinite;
+      pointer-events: none;
+    }
+    @keyframes pulse {
+      0%,100% { opacity: 0.7; }
+      50% { opacity: 1; }
+    }
+
+    /* Trending Categories */
+    .trending {
+      background: var(--card);
+      padding: 28px;
+      border-radius: var(--radius);
+      margin-top: 30px;
+      box-shadow: 0 8px 24px rgba(0,0,0,.05);
+    }
+    .trending h2 {
+      text-align: center;
+      margin-bottom: 16px;
+      font-weight: 700;
+    }
+    .categories {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+    }
+    .categories a {
+      background: linear-gradient(120deg, #fff, #f1f5f9);
+      padding: 10px 16px;
+      border-radius: 8px;
+      text-decoration: none;
+      color: #111;
+      font-weight: 600;
+      box-shadow: 0 4px 10px rgba(0,0,0,.08);
+      transition: .2s;
+      opacity: 0;
+      animation: fadeIn .7s forwards;
+    }
+    .categories a:nth-child(1)::after {
+      content: "New";
+      background: var(--accent2);
+      color: #fff;
+      font-size: .7rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-left: 8px;
+      vertical-align: middle;
+      animation: badgePulse 1.2s infinite;
+    }
+    @keyframes badgePulse {
+      0%,100% { opacity: 1; }
+      50% { opacity: 0.6; }
+    }
+    .categories a:nth-child(1) { animation-delay: .1s; }
+    .categories a:nth-child(2) { animation-delay: .2s; }
+    .categories a:nth-child(3) { animation-delay: .3s; }
+    .categories a:nth-child(4) { animation-delay: .4s; }
+    .categories a:nth-child(5) { animation-delay: .5s; }
+    .categories a:nth-child(6) { animation-delay: .6s; }
+    @keyframes fadeIn {
+      to { opacity: 1; }
+    }
+
+    /* Info Cards */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px,1fr));
+      gap: 18px;
+      margin-top: 28px;
+    }
+    .card {
+      background: var(--card);
+      color: var(--text);
+      padding: 18px;
+      border-radius: var(--radius);
+      box-shadow: 0 6px 24px var(--card-shadow);
+      transition: .2s;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeInUp .7s forwards;
+    }
+    .card:nth-child(1) { animation-delay: .2s; }
+    .card:nth-child(2) { animation-delay: .4s; }
+    .card:nth-child(3) { animation-delay: .6s; }
+    @keyframes fadeInUp {
+      to { opacity: 1; transform: translateY(0);}
+    }
+    .card h3 { margin-bottom: 6px; }
+    .card .featured-badge {
+      display: inline-block;
+      background: var(--accent2);
+      color: #fff;
+      font-size: .85rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 8px;
+      margin-bottom: 8px;
+      letter-spacing: 1px;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--card);
+      color: var(--muted);
+      text-align: center;
+      padding: 20px 0;
+      margin-top: 30px;
+    }
+
+    /* Back to Top */
+    #backToTop {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 50%;
+      width: 44px;
+      height: 44px;
+      cursor: pointer;
+      display: none;
+      box-shadow: 0 6px 24px rgba(0,0,0,.12);
+      transition: opacity .3s;
+      opacity: 0;
+    }
+    #backToTop.show {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 1;
+    }
+
+    /* Dark Mode Toggle */
+    .dark-toggle {
+      background: #fff;
+      color: var(--accent);
+      border: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-left: 16px;
+      transition: background .2s, color .2s;
+    }
+    .dark-toggle.active {
+      background: var(--accent2);
+      color: #fff;
+    }
+
+    /* Accessibility */
+    .focus-visible:focus {
+      outline: 2px solid var(--accent2);
+      outline-offset: 2px;
+    }
+    .skip-link {
+      position: absolute;
+      left: -999px;
+      top: 8px;
+      background: var(--accent);
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 8px;
+      z-index: 2000;
+      font-weight: 700;
+      transition: left .2s;
+    }
+    .skip-link:focus {
+      left: 16px;
+    }
+
+    /* Floating Help Button */
+    #helpBtn {
+      position: fixed;
+      left: 20px;
+      bottom: 20px;
+      background: var(--accent2);
+      color: #fff;
+      border: none;
+      border-radius: 50px;
+      padding: 12px 22px;
+      font-weight: 700;
+      font-size: 1rem;
+      box-shadow: 0 6px 24px rgba(0,0,0,.12);
+      cursor: pointer;
+      z-index: 2001;
+      transition: background .2s;
+    }
+    #helpBtn:hover {
+      background: var(--accent);
+    }
+    /* Help Modal */
+    #helpModal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.45);
+      backdrop-filter: blur(2px);
+      align-items: center;
+      justify-content: center;
+      z-index: 3000;
+      transition: opacity .3s;
+    }
+    #helpModal.show {
+      display: flex;
+      opacity: 1;
+    }
+    .help-content {
+      background: var(--card);
+      color: var(--text);
+      padding: 28px 22px;
+      border-radius: 16px;
+      max-width: 340px;
+      width: 90%;
+      box-shadow: 0 8px 28px rgba(0,0,0,.12);
+      text-align: center;
+      animation: fadeInUp .4s;
+    }
+    .help-content h2 {
+      margin-bottom: 10px;
+      color: var(--accent);
+      font-size: 1.2rem;
+    }
+    .help-close {
+      margin-top: 18px;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 8px 18px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 700;
+      transition: background .2s;
+    }
+    .help-close:hover {
+      background: var(--accent2);
+    }
+  </style>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+  <header>
+    <div class="container header-inner">
+      <div class="logo" onclick="location.href='index.html'" tabindex="0" aria-label="Go to home">
+        <img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f6d2.svg" alt="Logo">
+        EasyShop
+      </div>
+      <nav>
+        <a href="index.html" class="active" aria-current="page">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="blog.html">Blog</a>
+      </nav>
+      <button class="dark-toggle" id="darkToggle" aria-label="Toggle dark mode">🌙</button>
+    </div>
+  </header>
+
+  <section class="hero" style="position:relative;">
+    <h1>Welcome to EasyShop</h1>
+    <p>Your one-stop destination for shopping, tips, and expert insights.</p>
+    <div class="hero-buttons">
+      <a href="shop.html" class="shop focus-visible">Shop Now</a>
+      <a href="blog.html" class="blog focus-visible">Read Blogs</a>
+    </div>
+    <div class="scroll-indicator" aria-hidden="true">↓</div>
+  </section>
+
+  <main class="container" id="main">
+    <section class="trending">
+      <h2>Trending Categories</h2>
+      <div class="categories">
+        <a href="shop.html?cat=Mobiles">Mobiles</a>
+        <a href="shop.html?cat=Electronics">Electronics</a>
+        <a href="shop.html?cat=Fashion">Fashion</a>
+        <a href="shop.html?cat=Sports">Sports</a>
+        <a href="shop.html?cat=Books">Books</a>
+      </div>
+    </section>
+
+    <div class="cards">
+      <div class="card">
+        <span class="featured-badge">Featured</span>
+        <h3>Curated Collections</h3>
+        <p>Hand-picked items across categories to get you started.</p>
+      </div>
+      <div class="card">
+        <h3>Fast Checkout</h3>
+        <p>Demo payment flows and cart persistence included.</p>
+      </div>
+      <div class="card">
+        <h3>Read Our Blog</h3>
+        <p>Expert tips and product reviews in the blog section.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    © EasyShop, <span id="year"></span>
+  </footer>
+
+  <button id="backToTop" aria-label="Back to top" tabindex="0">↑</button>
+  <button id="helpBtn" aria-label="Help & Contact">Help</button>
+  <div id="helpModal" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+    <div class="help-content">
+      <h2 id="helpTitle">Need Help?</h2>
+      <p>For any queries, feedback, or support, email us at <a href="mailto:contact@EasyShop.com" style="color:var(--accent);font-weight:600;">contact@EasyShop.com</a>.<br>
+      You can also reach us via our social media channels.</p>
+      <button class="help-close" id="helpClose">Close</button>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const back = document.getElementById('backToTop');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 200) back.classList.add('show');
+      else back.classList.remove('show');
+    });
+    back.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    // Dark mode toggle with persistence
+    const darkToggle = document.getElementById('darkToggle');
+    function setTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      darkToggle.classList.toggle('active', theme === 'dark');
+      darkToggle.textContent = theme === 'dark' ? '☀️' : '🌙';
+      localStorage.setItem('theme', theme);
+    }
+    darkToggle.addEventListener('click', () => {
+      const current = document.documentElement.getAttribute('data-theme');
+      setTheme(current === 'dark' ? 'light' : 'dark');
+    });
+    // On page load, set theme from localStorage
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme) setTheme(savedTheme);
+
+    // Ensure dark mode persists when navigating to shop/blog
+    document.querySelectorAll('a[href="shop.html"],a[href="blog.html"],.categories a').forEach(link => {
+      link.addEventListener('click', function(e) {
+        localStorage.setItem('theme', document.documentElement.getAttribute('data-theme'));
+      });
+    });
+
+    // Help modal logic
+    const helpBtn = document.getElementById('helpBtn');
+    const helpModal = document.getElementById('helpModal');
+    const helpClose = document.getElementById('helpClose');
+    helpBtn.addEventListener('click', () => {
+      helpModal.classList.add('show');
+      helpClose.focus();
+    });
+    helpClose.addEventListener('click', () => {
+      helpModal.classList.remove('show');
+      helpBtn.focus();
+    });
+    helpModal.addEventListener('click', e => {
+      if (e.target === helpModal) helpModal.classList.remove('show');
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && helpModal.classList.contains('show')) {
+        helpModal.classList.remove('show');
+        helpBtn.focus();
+      }
+    });
+  </script>
+</body>
+</html>

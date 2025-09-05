@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Blog Post — EasyShop</title>
+  <link rel="icon" href="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f6d2.svg" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      background: #f7fafc;
+      color: #0b1724;
+      font-family: Inter, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+    .container {
+      max-width: 700px;
+      margin: 40px auto;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 6px 24px rgba(0,0,0,.08);
+      padding: 32px 24px;
+    }
+    .post-title {
+      font-size: 2rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+    .post-meta {
+      color: #6b7280;
+      font-size: 1rem;
+      margin-bottom: 18px;
+    }
+    .post-img {
+      width: 100%;
+      max-height: 320px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-bottom: 18px;
+    }
+    .post-tags {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .post-tag {
+      background: #ffe500;
+      color: #000;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: .95rem;
+      display: inline-block;
+    }
+    .back-link {
+      display: inline-block;
+      margin-bottom: 24px;
+      color: #2874f0;
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 1rem;
+    }
+    .back-link:hover {
+      text-decoration: underline;
+    }
+    @media (max-width: 800px) {
+      .container { padding: 18px 8px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container" id="post-container">
+    <a href="blog.html" class="back-link">&larr; Back to Blog</a>
+    <!-- Post content will be injected here -->
+  </div>
+  <script>
+    // Same posts array as blog.html
+    const posts = [
+      {id:1,title:"Welcome to Capstone Shop",author:"Admin",category:"Tech",tags:["Demo","E-commerce"],date:"2024-06-01",content:"Discover our new e-commerce demo site. Shop products and read our blog!",image:"https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=800&q=80"},
+      {id:2,title:"How to Choose Headphones",author:"Jane Doe",category:"Tech",tags:["Guide","Audio"],date:"2024-05-28",content:"Looking for the best headphones? Here are some tips to help you choose the right pair for your needs.",image:"https://imgs.search.brave.com/EbADWBOKPEEh-H0siUffAK89z1o529xYREbh4IGPlMM/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly93d3cu/ZnVua3ktanVuay5j/b20vZnIvd3AtY29u/dGVudC91cGxvYWRz/L3NpdGVzLzQvMjAy/MS8wNC9IZWFkcGhv/bmVzLWV4YW1wbGVz/LmpwZw"},
+      {id:3,title:"Tech Trends 2024",author:"John Smith",category:"Tech",tags:["Trends","AI"],date:"2024-05-25",content:"Stay ahead with the latest technology trends in 2024...",image:"https://imgs.search.brave.com/ApHII3okHiNMAwEwBkwO4AMGFsszQNdKmjFmbGsXo70/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9pbm5v/dmF0aW9uYXR3b3Jr/LmllZWUub3JnL3dw/LWNvbnRlbnQvdXBs/b2Fkcy8yMDI0LzAx/L2JpZ3N0b2NrLUJ1/c2luZXNzbWFuLU5l/dy1ZZWFyLUJ1c2lu/ZXNzLTQ3Njc2NDM5/MV8xMDI0WDY4NC5w/bmc"},
+      {id:4,title:"Home Essentials for Students",author:"Emily",category:"Home",tags:["Tips","Home"],date:"2024-05-18",content:"Moving to a new place? Here are the must-have home essentials for students.",image:"https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=800&q=80"}
+    ];
+    // Get post id from query string
+    function getPostId() {
+      const params = new URLSearchParams(window.location.search);
+      return parseInt(params.get('id'), 10);
+    }
+    function renderPost(post) {
+      const container = document.getElementById('post-container');
+      container.innerHTML += `
+        <img src="${post.image}" alt="${post.title}" class="post-img" loading="lazy">
+        <div class="post-title">${post.title}</div>
+        <div class="post-meta">By ${post.author} • ${post.date} • ${post.category}</div>
+        <div class="post-tags">${post.tags.map(t=>`<span class="post-tag">${t}</span>`).join('')}</div>
+        <div class="post-content" style="font-size:1.1rem;line-height:1.7;">${post.content}</div>
+      `;
+    }
+    const postId = getPostId();
+    const post = posts.find(p => p.id === postId);
+    if (post) {
+      renderPost(post);
+    } else {
+      document.getElementById('post-container').innerHTML += `<p>Post not found.</p>`;
+    }
+  </script>
+</body>
+</html>
